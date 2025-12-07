@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ขอเป็นแฟน 💜</title>
+  <style>
+    body {
+      background-color: #e8d6ff;
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      padding: 80px 20px;
+      overflow: hidden;
+    }
+    .page { display: none; opacity:0; transition: opacity 0.5s ease; }
+    .active { display: block; opacity:1; }
+    .btn {
+      padding: 16px 32px; font-size:20px; border:none; border-radius:14px;
+      margin:18px; cursor:pointer; transition: transform 0.2s ease;
+    }
+    .btn-yes { background:#cba6ff; }
+    .btn-no { background:#d4c0ff; position:absolute; }
+
+    /* ปุ่มเพลง */
+    #musicBtn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- YouTube Player แบบซ่อน -->
+  <iframe id="player" width="1" height="1"
+    src="https://www.youtube.com/embed/sIGjDddrGS4?enablejsapi=1&loop=1&playlist=sIGjDddrGS4"
+    frameborder="0" allow="autoplay">
+  </iframe>
+
+  <!-- ปุ่มเปิด/ปิดเพลง -->
+  <button id="musicBtn" onclick="toggleMusic()">⏸️ Pause</button>
+
+  <!-- หน้าต่าง ๆ -->
+  <div id="page1" class="page active">
+    <h2>🥺👉🏻👈🏻</h2>
+    <p>อ้วรไม่ขอสักที เพราะงั้น เค้าเลยทำสิ่งนี้มาให้คั่บ 💜</p>
+    <button class="btn btn-yes" onclick="go(2)">ไปต่อ</button>
+  </div>
+
+  <div id="page2" class="page">
+    <h1>💖 เค้าขออ้วรเป็นแฟนนะคั้บ 💖</h1>
+    <button class="btn btn-yes" onclick="love()">เป็น</button>
+    <button id="noBtn" class="btn btn-no" onmouseover="run()">ไม่เป็น</button>
+  </div>
+
+  <div id="page3" class="page">
+    <h1>เย้! ดีใจที่สุดเลยค้าบบบ 💕🎉</h1>
+  </div>
+
+<script>
+  // ระบบเปลี่ยนหน้า
+  function go(n){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page'+n).classList.add('active');
+  }
+
+  // ปุ่มไม่เป็นหนี
+  function run(){
+    const b = document.getElementById('noBtn');
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 150);
+    b.style.left = x + 'px';
+    b.style.top = y + 'px';
+  }
+
+  // ไปหน้า 3
+  function love(){
+    go(3);
+  }
+
+  // --------------------
+  //  ระบบเปิด/ปิดเพลง
+  // --------------------
+  let playing = true;
+
+  function toggleMusic() {
+    const player = document.getElementById("player").contentWindow;
+
+    if (playing) {
+      player.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+      document.getElementById("musicBtn").innerHTML = "▶️ Play";
+    } else {
+      player.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+      document.getElementById("musicBtn").innerHTML = "⏸️ Pause";
+    }
+
+    playing = !playing;
+  }
+</script>
+
+</body>
+</html>
